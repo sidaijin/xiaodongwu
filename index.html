@@ -93,6 +93,21 @@ h1 em{font-style:normal;color:var(--accent)}
 .dual{margin:0 0 24px;padding:14px 16px;background:var(--card);border:1px dashed #dccdb9;
   border-radius:14px;font-size:14px;line-height:1.8;color:#5f5a54}
 hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.home-dims{display:flex;flex-direction:column;gap:9px;margin:0 0 28px}
+.home-dim{font-size:13px;color:#6d675f;display:flex;gap:10px;align-items:baseline}
+.home-dim b{font-weight:600;color:var(--ink);min-width:32px}
+.dimchip{display:block;font-size:11.5px;letter-spacing:.2em;color:var(--muted);margin:0 0 10px}
+.pw-input{width:100%;padding:18px;font-size:28px;letter-spacing:.45em;text-align:center;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);font-family:inherit;color:var(--ink);margin-top:6px}
+.pw-input:focus{outline:none;border-color:var(--accent)}
+.pw-err{color:#c25a4a;font-size:13px;margin:10px 0 0;display:none}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.others{display:flex;flex-direction:column;gap:9px}
+.other{display:flex;align-items:baseline;gap:9px;padding:13px 15px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;font-size:14px;color:#5f5a54}
+.other b{font-weight:600;color:var(--ink)}
+.other i{font-style:normal;color:var(--muted);font-size:12px;margin-left:auto}
 @media (max-width:380px){
   h1{font-size:28px}.q{font-size:20px}.animal{font-size:31px}
 }
@@ -100,6 +115,17 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </head>
 <body>
 <div class="wrap">
+
+  <!-- 校验码 -->
+  <section id="gate" class="screen">
+    <p class="eyebrow">付费内容</p>
+    <h1 style="font-size:27px;margin-bottom:10px">输入<br>你收到的那四位</h1>
+    <p class="lead" style="font-size:14px">在订单消息里，一串四位数字，输进去就能开始。</p>
+    <input id="pwInput" class="pw-input" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    <p class="pw-err" id="pwErr">码不对，回去再看看订单消息</p>
+    <button class="btn" id="pwBtn" style="margin-top:18px">验证</button>
+    <p class="note">本测试仅供娱乐，不构成任何心理评估或专业建议。</p>
+  </section>
 
   <!-- 首页 -->
   <section id="home" class="screen active">
@@ -111,6 +137,12 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
       <span class="pill">约 6 分钟</span>
       <span class="pill">八只动物</span>
     </div>
+    <div class="home-dims">
+      <div class="home-dim"><b>电量</b>独处还是人前，你的电从哪儿补</div>
+      <div class="home-dim"><b>出手</b>先做还是先想，你起步的样子</div>
+      <div class="home-dim"><b>判事</b>讲情还是讲理，你怎么下判断</div>
+      <div class="home-dim"><b>距离</b>远还是近，你需要贴多紧</div>
+    </div>
     <button class="btn" id="startBtn">开始</button>
     <div class="deco"><i></i><span>别想太久</span></div>
     <p class="note">本测试仅供娱乐，不构成任何心理评估或专业建议。</p>
@@ -120,10 +152,11 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
   <section id="quiz" class="screen">
     <div class="topbar">
       <span class="count" id="count">01 / 40</span>
-      <span class="count">选一个</span>
+      <span class="count" id="pctText">0%</span>
     </div>
     <div class="bar"><i id="barFill"></i></div>
     <div class="qwrap" id="qwrap">
+      <p class="dimchip" id="dimChip"></p>
       <p class="q" id="qText"></p>
       <div class="opts" id="opts"></div>
     </div>
@@ -468,6 +501,13 @@ var STATS = (function(){
 })();
 var SPREAD = 1.9; /* 分数铺开的力度：越大越极端 */
 
+/* 站点设置：改这里就行 */
+var SITE = {
+  gate: true,      /* 要不要校验码。false = 谁拿到链接都能玩 */
+  code: "9900",    /* 四位数校验码。换一版就改这四个数字 */
+  author: ""       /* 你的小红书号，填了会显示在页脚，比如 "书豪" */
+};
+
 function computeResult(ans){
   var sum = {}, sc = {};
   DIMS.forEach(function(d){ sum[d] = 0; });
@@ -487,12 +527,13 @@ function computeResult(ans){
     return {f: f, d: Math.sqrt(s)};
   }).sort(function(a, b){ return a.d - b.d; });
   var main = ranked[0], second = ranked[1];
-  var sim = Math.max(60, Math.min(98, Math.round(100 - main.d * 4.2)));
+  var sim = Math.max(70, Math.min(99, Math.round(100 - main.d * 3.6)));
   var dual = second.d < main.d * 1.08 ? second.f : null;
   var topDim = DIMS.slice().sort(function(a, b){ return sc[b] - sc[a]; })[0];
   return {
     scores: sc, main: main.f, second: dual, sim: sim, topDim: topDim,
-    topHigh: sc[topDim] >= 5, dist: main.d
+    topHigh: sc[topDim] >= 5, dist: main.d,
+    others: ranked.slice(1, 4).map(function(x){ return {f: x.f, d: x.d}; })
   };
 }
 /*DATA-END*/
@@ -507,17 +548,49 @@ function computeResult(ans){
   var home = document.getElementById("home");
   var quiz = document.getElementById("quiz");
   var resScreen = document.getElementById("result");
+  var gate = document.getElementById("gate");
   var countEl = document.getElementById("count");
+  var pctText = document.getElementById("pctText");
+  var dimChip = document.getElementById("dimChip");
   var barFill = document.getElementById("barFill");
   var qText = document.getElementById("qText");
   var optsBox = document.getElementById("opts");
   var backBtn = document.getElementById("backBtn");
   var qwrap = document.getElementById("qwrap");
+  var pwInput = document.getElementById("pwInput");
+  var pwErr = document.getElementById("pwErr");
+  var pwBtn = document.getElementById("pwBtn");
 
   function show(sec){
-    [home, quiz, resScreen].forEach(function(s){ s.classList.remove("active"); });
+    [gate, home, quiz, resScreen].forEach(function(s){ s.classList.remove("active"); });
     sec.classList.add("active");
     window.scrollTo(0, 0);
+  }
+
+  function markUnlocked(){
+    try { localStorage.setItem("xdw_ok", "1"); } catch (e) {}
+  }
+
+  function unlocked(){
+    if (!SITE.gate) return true;
+    try { if (localStorage.getItem("xdw_ok") === "1") return true; } catch (e) {}
+    var m = location.search.match(/[?&]code=(\d{4})/);
+    if (m && m[1] === SITE.code){ markUnlocked(); return true; }
+    return false;
+  }
+
+  function tryCode(){
+    var v = (pwInput.value || "").replace(/\D/g, "");
+    if (v === SITE.code){
+      markUnlocked();
+      pwErr.style.display = "none";
+      show(home);
+      return;
+    }
+    pwErr.style.display = "block";
+    pwInput.classList.remove("shake");
+    void pwInput.offsetWidth;
+    pwInput.classList.add("shake");
   }
 
   function pad(n){ return (n < 10 ? "0" : "") + n; }
@@ -527,8 +600,10 @@ function computeResult(ans){
     if (idx < 0) idx = 0;
     var q = QUESTIONS[idx];
     countEl.textContent = pad(idx + 1) + " / " + QUESTIONS.length;
+    pctText.textContent = Math.round((idx + 1) / QUESTIONS.length * 100) + "%";
+    dimChip.textContent = DIM_INFO[q.dim].label + " · " + DIM_INFO[q.dim].axis;
     barFill.style.width = (idx / QUESTIONS.length * 100).toFixed(2) + "%";
-    qText.textContent = q.q;
+    qText.textContent = q.q.replace(/——$/, "\u2060——");
     optsBox.innerHTML = "";
     q.o.forEach(function(op, i){
       var b = document.createElement("button");
@@ -597,6 +672,15 @@ function computeResult(ans){
             '<p>最合得来的是<b>' + f.fit.best + '</b>——' + f.fit.why + '。</p>' +
             '<p>最容易互相误会的是<b>' + f.fit.worse + '</b>——' + f.fit.worseWhy + '。</p></div>';
 
+    if (r.others && r.others.length){
+      html += '<div class="sec"><h3>其他适合你的</h3><div class="others">';
+      r.others.forEach(function(o){
+        var m = Math.max(60, Math.min(99, Math.round(100 - o.d * 3.6)));
+        html += '<div class="other"><b>' + o.f.name + '</b>' + o.f.tag + '<i>' + m + '%</i></div>';
+      });
+      html += '</div></div>';
+    }
+
     html += '<div class="sec"><h3>这四项分别在说什么</h3>' +
             '<p>每根条子从左到右，这一项在你身上就越明显。没有哪头是好的。</p></div>';
     html += '<div class="dims">';
@@ -611,6 +695,9 @@ function computeResult(ans){
 
     html += '<hr>';
     html += '<button class="btn" id="againBtn">再测一次</button>';
+    if (SITE.author) {
+      html += '<p class="note">小红书：@' + SITE.author + '</p>';
+    }
     html += '<p class="note">本测试仅供娱乐，不构成任何心理评估或专业建议。截图这一页就能分享。</p>';
     resScreen.innerHTML = html;
 
@@ -648,7 +735,18 @@ function computeResult(ans){
     }
   });
 
+  pwBtn.addEventListener("click", tryCode);
+  pwInput.addEventListener("keydown", function(e){ if (e.key === "Enter") tryCode(); });
+
+  if (SITE.author) {
+    var homeNote = home.querySelector(".note");
+    if (homeNote) {
+      homeNote.insertAdjacentHTML("beforebegin", '<p class="note">小红书：@' + SITE.author + '</p>');
+    }
+  }
+
   renderQ();
+  if (unlocked()) { show(home); } else { show(gate); }
 })();
 </script>
 </body>
