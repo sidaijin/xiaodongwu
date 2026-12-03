@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="你身体里住着哪只小动物">
+<meta property="og:description" content="40 道生活题，6 分钟，看看你像哪一种。">
+<meta property="og:image" content="og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>你身体里住着哪只小动物</title>
+<style>
+:root{
+  --bg:#f7f3ec; --ink:#3a3733; --muted:#8a8178; --accent:#e08a5f;
+  --card:#fffdf8; --line:#e9e0d2; --tint:#fbeee6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background-color:#f7f3ec;
+  background-image:radial-gradient(rgba(58,55,51,.05) 1px,transparent 1px);
+  background-size:18px 18px;
+  color:var(--ink);
+  font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+.wrap{max-width:560px;margin:0 auto;padding:30px 20px 60px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:rise .4s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 首页 */
+.eyebrow{font-size:12px;letter-spacing:.32em;color:var(--muted);margin:6px 0 18px}
+h1{font-size:32px;line-height:1.35;margin:0 0 14px;font-weight:700;letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:15.5px;color:#5f5a54;margin:0 0 26px;line-height:1.9}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+.pill{font-size:12.5px;color:#6d675f;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;letter-spacing:.02em}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;
+  padding:17px;border-radius:16px;border:0;background:var(--ink);color:#fff;
+  font-size:16px;letter-spacing:.08em;font-family:inherit;cursor:pointer;
+  transition:transform .12s ease,opacity .2s ease}
+.btn:active{transform:scale(.985)}
+.note{font-size:11.5px;color:#a59d92;line-height:1.7;margin-top:26px}
+.deco{margin:34px 0 10px;display:flex;gap:8px;align-items:center;color:#c9bfae;font-size:13px;letter-spacing:.2em}
+.deco i{display:block;width:26px;height:1px;background:#d9cfbe}
+
+/* 答题 */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.count{font-size:12.5px;color:var(--muted);letter-spacing:.16em;font-variant-numeric:tabular-nums}
+.bar{height:5px;background:#eae1d3;border-radius:99px;overflow:hidden;margin-bottom:34px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;
+  transition:width .45s cubic-bezier(.2,.7,.3,1)}
+.qwrap{transition:opacity .22s ease,transform .22s ease}
+.qwrap.out{opacity:0;transform:translateX(-14px)}
+.q{font-size:22px;line-height:1.62;font-weight:600;margin:0 0 26px;letter-spacing:.01em}
+.opts{display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;background:var(--card);
+  border:1px solid var(--line);border-radius:15px;color:var(--ink);font-size:15.5px;
+  font-family:inherit;line-height:1.55;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,transform .12s ease;
+  animation:optIn .34s cubic-bezier(.2,.7,.3,1) both}
+.opt:hover{border-color:#ddc8b4}
+.opt:active{transform:scale(.99)}
+.opt.sel{background:var(--tint);border-color:var(--accent)}
+@keyframes optIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.backlink{background:none;border:0;color:var(--muted);font-size:13.5px;font-family:inherit;
+  padding:6px 0;cursor:pointer;letter-spacing:.04em}
+.backlink:disabled{opacity:.35;cursor:default}
+
+/* 结果 */
+.badge{width:74px;height:74px;border-radius:24px;background:var(--tint);
+  display:flex;align-items:center;justify-content:center;font-size:40px;margin:4px 0 18px}
+.animal{font-size:36px;font-weight:700;margin:0 0 8px;letter-spacing:.03em}
+.tag{font-size:15px;color:#6d675f;margin:0 0 8px}
+.simline{font-size:12.5px;color:var(--muted);letter-spacing:.06em;margin:0 0 26px}
+.quote{margin:0 0 30px;padding:16px 18px;background:var(--card);border-left:3px solid var(--accent);
+  border-radius:0 14px 14px 0;font-size:17.5px;line-height:1.75;font-weight:600}
+.sec{margin:0 0 24px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+.sec h3{font-size:12px;letter-spacing:.26em;color:var(--muted);font-weight:500;margin:0 0 9px}
+.sec p{margin:0 0 8px;font-size:15.5px;line-height:1.9;color:#4a453f}
+.dims{margin:14px 0 8px;display:flex;flex-direction:column;gap:15px}
+.dimrow{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:12px}
+.dimrow span{font-size:13.5px;color:#5f5a54;line-height:1.3}
+.dimrow small{display:block;font-size:10.5px;color:#a59d92;margin-top:3px;letter-spacing:0}
+.dimrow em{font-style:normal;font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.track{height:6px;background:#eae1d3;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;
+  transition:width .8s cubic-bezier(.2,.7,.3,1)}
+.dual{margin:0 0 24px;padding:14px 16px;background:var(--card);border:1px dashed #dccdb9;
+  border-radius:14px;font-size:14px;line-height:1.8;color:#5f5a54}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media (max-width:380px){
+  h1{font-size:28px}.q{font-size:20px}.animal{font-size:31px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section id="home" class="screen active">
+    <p class="eyebrow">趣味人格测试</p>
+    <h1>你身体里<br>住着哪只<em>小动物</em></h1>
+    <p class="lead">四十道生活里的选择题，不问你喜欢什么动物，只问你平时怎么过日子。答完会告诉你，你像哪一种。</p>
+    <div class="meta">
+      <span class="pill">40 题</span>
+      <span class="pill">约 6 分钟</span>
+      <span class="pill">八只动物</span>
+    </div>
+    <button class="btn" id="startBtn">开始</button>
+    <div class="deco"><i></i><span>别想太久</span></div>
+    <p class="note">本测试仅供娱乐，不构成任何心理评估或专业建议。</p>
+  </section>
+
+  <!-- 答题 -->
+  <section id="quiz" class="screen">
+    <div class="topbar">
+      <span class="count" id="count">01 / 40</span>
+      <span class="count">选一个</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="qwrap" id="qwrap">
+      <p class="q" id="qText"></p>
+      <div class="opts" id="opts"></div>
+    </div>
+    <button class="backlink" id="backBtn">← 上一题</button>
+    <p class="note">本测试仅供娱乐，不构成任何心理评估或专业建议。</p>
+  </section>
+
+  <!-- 结果 -->
+  <section id="result" class="screen"></section>
+
+</div>
+
+<script>
+/*DATA-START*/
+var DIMS = ["O","P","R","B"];
+
+var DIM_INFO = {
+  O:{label:"电量", axis:"独处 ⇄ 人前", hi:"你在「电量」上特别高——人多的场合对你是充电，不是消耗。", lo:"你在「电量」上偏低——你得靠独处把电补回来，那不是冷淡。"},
+  P:{label:"出手", axis:"先想 ⇄ 先做", hi:"你在「出手」上特别高——你更信先做起来，路是走出来的。", lo:"你在「出手」上偏低——你得先想明白才动，别人催你只会更慢。"},
+  R:{label:"判事", axis:"讲情 ⇄ 讲理", hi:"你在「判事」上偏高——你做判断靠逻辑和取舍，情绪很难替你做决定。", lo:"你在「判事」上偏低——你靠感受做判断，讲一堆道理不如一句「我懂」。"},
+  B:{label:"距离", axis:"远 ⇄ 近", hi:"你在「距离」上特别高——你需要很近的关系，一个人待太久会空。", lo:"你在「距离」上偏低——你的距离感是自带的，靠太近你反而想退半步。"}
+};
+
+var FIGURES = [
+ {key:"chai", emoji:"🐕", name:"柴犬", tag:"先冲上去再说",
+  vec:{O:9,P:8,R:3,B:9}, pct:"13.0%",
+  lines:["你的默认动作是先回一句，想清楚是之后的事。",
+         "你不太记仇，但会记得谁在你冲上去的时候没跟上。",
+         "你看起来谁都能处，其实心里有一张很短的白名单。",
+         "别人以为你什么都不在意，其实你只是不想把在意说出口。"],
+  love:"你总是先付出的那一个。久了会累，可你不会说，只会突然安静两天。",
+  fit:{best:"水豚", why:"它接得住你的热闹，也接得住你突然的沉默", worse:"猫", worseWhy:"你觉得它冷，它觉得你吵"},
+  edge:"你能在三句话之内让一个冷场重新热起来，这不是天赋，是你一直在做。",
+  egg:"柴犬在日本被叫作「柴」，名字来自它缩起来像一捆柴，不是因为它长得像柴火。",
+  copy:"你的社交额度，永远比你以为的多一格。"},
+
+ {key:"hu", emoji:"🦊", name:"狐狸", tag:"全场最先看懂规则的人",
+  vec:{O:7,P:8,R:9,B:2}, pct:"12.8%",
+  lines:["你进门先看谁跟谁一伙，再看菜单。",
+         "你不是不亲近人，是亲近之前要过一遍脑子。",
+         "你看穿的事很多，说出来的很少，所以常被说「看不透」。",
+         "别人以为你「有心机」，其实你只是先算了一遍，再决定要不要开口。"],
+  love:"你不轻易交底。可一旦交了，就是全部，而且不解释。",
+  fit:{best:"猫", why:"两边都不用寒暄，也不觉得被冷落", worse:"金毛", worseWhy:"它觉得你不够真，你觉得它太用力"},
+  edge:"你能提前三步看出一个局会怎么散。",
+  egg:"狐狸是少数被人类养了几千年、几乎没被驯化的动物——它只是学会了在你面前装乖。",
+  copy:"你不是冷，是把温度计藏起来了。"},
+
+ {key:"jin", emoji:"🐶", name:"金毛", tag:"谁难过你都第一个闻到",
+  vec:{O:7,P:3,R:3,B:8}, pct:"11.6%",
+  lines:["你能在别人开口之前听出不对。",
+         "你给出去的比收回来的多，这事你自己也知道。",
+         "你不太会拒绝，所以老被安排在「负责照顾」的位置上。",
+         "别人以为你永远有空，其实你也会累，只是不会说「不」。"],
+  love:"你习惯做照顾人的那个。久了没人问你今天怎么样，你也不提，怕给人添麻烦。",
+  fit:{best:"刺猬", why:"它看着扎人，其实最需要有人不问原因地靠近", worse:"狐狸", worseWhy:"它慢，你热，你以为它不喜欢你"},
+  edge:"你分得清谁在演，只是懒得说破。",
+  egg:"金毛的嘴特别软，是为了叼回猎物时别咬坏东西——它天生就是「轻轻拿」的动物。",
+  copy:"你的尾巴是给别人摇的。"},
+
+ {key:"shui", emoji:"🦫", name:"水豚", tag:"世界塌了也要先泡个澡",
+  vec:{O:6,P:2,R:3,B:6}, pct:"15.2%",
+  lines:["你不争，不是不会，是觉得不值。",
+         "你在哪个群里都是那个让气氛变松的人。",
+         "你的边界很软，但一直没人真的越过。",
+         "别人以为你什么都不在乎，其实你只是不打算为这件事费劲。"],
+  love:"你很少说自己的事。别人以为你没事，其实你只是习惯了先听别人讲。",
+  fit:{best:"柴犬", why:"它热闹，你不慌，正好一个点火一个兜底", worse:"狐狸", worseWhy:"它觉得你太松弛，你觉得它太用力"},
+  edge:"你不慌，所以旁边的人也不慌了。",
+  egg:"水豚能和一堆动物一起待着，鸟站它背上、猴子骑它头上，它都不动。",
+  copy:"你不慌，所以别人也不慌了。"},
+
+ {key:"mao", emoji:"🐈", name:"猫", tag:"不是不喜欢你，是还没验完",
+  vec:{O:2,P:6,R:9,B:2}, pct:"14.5%",
+  lines:["你的信任是分级的，而且不给快进。",
+         "你独处的时候效率高得吓人。",
+         "你偶尔主动一次，对方能记一年。",
+         "别人以为你冷，其实你的门只是开得慢，而且开过就不关。"],
+  love:"你嘴上不多说，可每件小事你都记得。对方不知道，你也不打算让他知道。",
+  fit:{best:"狐狸", why:"它不追问，你也不解释，正好谁都不累", worse:"柴犬", worseWhy:"它觉得你不理它，你觉得它太吵"},
+  edge:"你对「谁值得」的判断，比大多数人的热情靠谱。",
+  egg:"猫对你慢慢眨眼，是猫语里的「我不打算攻击你」——它把最软的一瞬间留给你了。",
+  copy:"你的喜欢需要预约。"},
+
+ {key:"ci", emoji:"🦔", name:"刺猬", tag:"想被抱，又先竖起刺",
+  vec:{O:3,P:5,R:2,B:8}, pct:"13.2%",
+  lines:["你靠近人的方式和别人相反：先试探，再退半步。",
+         "你嘴上说「没事」，心里在等一句「真的吗」。",
+         "你一旦认定了，比谁都护着。",
+         "别人以为你难相处，其实你只是先竖起刺，再看对方走不走。"],
+  love:"你会反复试探一个人，试探到对方走了，你才后悔——可下一次还是这样。",
+  fit:{best:"金毛", why:"它不介意被试探，试探完它还在", worse:"狐狸", worseWhy:"它一眼看穿你的防御，你还以为藏得挺好"},
+  edge:"你的警觉能替一群人挡掉他们看不见的坑。",
+  egg:"刺猬的刺其实是变硬的毛，刚出生时是软的，几天后才硬起来。",
+  copy:"刺是朝外的，软是留给一个人的。"},
+
+ {key:"jing", emoji:"🐋", name:"鲸鱼", tag:"一个人待着，但一直在听",
+  vec:{O:1,P:2,R:4,B:3}, pct:"12.1%",
+  lines:["你的社交是低频高质的，一天说不了几句，但每句都算数。",
+         "你能一个人待很久，不觉得亏。",
+         "你记得的事比说出来的多得多。",
+         "别人以为你不在场，其实你一直在听，只是没接话。"],
+  love:"你很少主动。可对方一开口，你比谁都应得认真——只是这份认真别人常常看不见。",
+  fit:{best:"树懒", why:"两个人都能安静待着，不说话也不尴尬", worse:"柴犬", worseWhy:"它一直在敲门，你以为它在催你"},
+  edge:"你能在很长的时间跨度里保持同一种在意。",
+  egg:"鲸歌能穿过几百公里的海水，但它一年里大部分时间是自己游的。",
+  copy:"你的声音传得很远，只是很少响。"},
+
+ {key:"shu", emoji:"🦥", name:"树懒", tag:"不是不想动，是觉得没必要",
+  vec:{O:2,P:1,R:7,B:7}, pct:"7.6%",
+  lines:["你的能量守恒得很严格，开一次机要缓很久。",
+         "你不喜欢被催，但真催急了也能一秒上工。",
+         "你信得过的人很少，信了就很赖。",
+         "别人以为你懒，其实你只是把力气花在想花的地方。"],
+  love:"你慢热到让人差点放弃。可你真认了一个人，就不太会走。",
+  fit:{best:"鲸鱼", why:"各待各的，谁也不催谁", worse:"金毛", worseWhy:"它一直热，你一直慢，它以为你不在意"},
+  edge:"你不容易被别人的节奏带走，这在人群里很稀缺。",
+  egg:"树懒一周才下树一次，其余时间都在树上慢慢消化——它把「省」做到了极致。",
+  copy:"你慢，但你没走错方向。"}
+];
+
+var QUESTIONS = [
+ {dim:"O", q:"周末早上醒来，手机一条消息都没有。你——",
+  o:[{t:"先发三条「在干嘛」，看谁能出来", w:{O:2,P:1}},
+     {t:"太好了，继续赖着", w:{O:-2,P:-1}},
+     {t:"干脆把今天要做的事列一下", w:{O:1,R:1}},
+     {t:"翻朋友圈，看别人在干嘛", w:{O:-1,B:1}}]},
+ {dim:"R", q:"朋友兴致勃勃跟你讲一个你完全不认同的观点——",
+  o:[{t:"「有道理」，然后换话题", w:{R:-1,B:1}},
+     {t:"直接说「我不这么看」", w:{R:2,P:1}},
+     {t:"先问他为什么这么想", w:{R:1,B:1}},
+     {t:"心里记下，不接话", w:{R:-2,O:-1}}]},
+ {dim:"P", q:"群里有人问「周末去爬山吗」——",
+  o:[{t:"秒回「去！」", w:{P:2,O:1}},
+     {t:"先问几点、多远、有没有厕所", w:{P:-1,R:1}},
+     {t:"想去，但等别人先报", w:{P:-2,B:1}},
+     {t:"「看情况」，周六再说", w:{P:1,O:-1}}]},
+ {dim:"B", q:"朋友半夜发消息说「我可能要分手了」——",
+  o:[{t:"电话直接打过去", w:{B:2,O:1}},
+     {t:"先发一句「我在」", w:{B:1,R:-1}},
+     {t:"明早再回，怕说错话", w:{B:-2,R:1}},
+     {t:"问清楚「他做了什么」", w:{B:-1,R:1}}]},
+ {dim:"O", q:"新同事第一天坐你旁边——",
+  o:[{t:"主动打招呼，顺便告诉他食堂哪家好吃", w:{O:2,B:1}},
+     {t:"点个头，继续干活，等他先开口", w:{O:-2,B:-1}},
+     {t:"观察两天，觉得靠谱再聊", w:{O:-1,R:1}},
+     {t:"直接问「你中午吃啥」", w:{O:1,P:1}}]},
+ {dim:"P", q:"买了个新东西，说明书三页——",
+  o:[{t:"直接上手试", w:{P:2,R:-1}},
+     {t:"从头看一遍", w:{P:-1,R:2}},
+     {t:"只看图", w:{P:1,O:-1}},
+     {t:"问买过的人怎么用", w:{P:-2,B:1}}]},
+ {dim:"R", q:"评价一个新认识的人，你更看重——",
+  o:[{t:"跟他待着舒不舒服", w:{R:-2,B:1}},
+     {t:"他讲不讲情面", w:{R:-1,B:2}},
+     {t:"他做事靠不靠谱", w:{R:1,O:-1}},
+     {t:"他的判断准不准", w:{R:2,P:1}}]},
+ {dim:"B", q:"你发烧躺在床上——",
+  o:[{t:"挨个跟人说一遍", w:{B:2,O:1}},
+     {t:"只跟一个最亲的人说", w:{B:1,R:-1}},
+     {t:"自己扛，好了再说", w:{B:-1,R:1}},
+     {t:"谁也别知道", w:{B:-2,O:-1}}]},
+ {dim:"O", q:"电梯里遇到只见过两次的邻居——",
+  o:[{t:"主动聊两句天气", w:{O:2,B:1}},
+     {t:"看手机", w:{O:-2,B:-1}},
+     {t:"微笑点头", w:{O:1,R:1}},
+     {t:"等对方先开口", w:{O:-1,P:-1}}]},
+ {dim:"R", q:"同事把你做的方案改了两处——",
+  o:[{t:"直接问「哪不对」", w:{R:1,P:2}},
+     {t:"先看改动，有道理就收", w:{R:2,P:-1}},
+     {t:"心里不舒服，嘴上说「行」", w:{R:-1,B:1}},
+     {t:"记下来，下次自己先改", w:{R:-2,O:-1}}]},
+ {dim:"P", q:"一个没用过的新工具，你通常——",
+  o:[{t:"边用边学，坏了再说", w:{P:2,O:1}},
+     {t:"先搜个教程看十分钟", w:{P:1,R:2}},
+     {t:"等别人用熟了来问你", w:{P:-1,B:1}},
+     {t:"能不换就不换", w:{P:-2,R:1}}]},
+ {dim:"B", q:"约好的聚会临时取消了——",
+  o:[{t:"立刻约别人，别浪费这个晚上", w:{B:2,O:2}},
+     {t:"太好了，回家躺着", w:{B:-2,O:-1}},
+     {t:"有点失落，但不说", w:{B:1,R:-1}},
+     {t:"打开电脑做自己的事", w:{B:-1,R:1}}]},
+ {dim:"O", q:"一个两百人的群里，你的发言频率——",
+  o:[{t:"什么都想接一句", w:{O:2,P:1}},
+     {t:"偶尔冒个泡", w:{O:1,R:1}},
+     {t:"只看不说", w:{O:-1,R:1}},
+     {t:"早就免打扰了", w:{O:-2,B:-1}}]},
+ {dim:"R", q:"看电影看到煽情那一段——",
+  o:[{t:"眼泪止不住", w:{R:-2,B:1}},
+     {t:"眼眶热一下", w:{R:-1,B:1}},
+     {t:"开始注意镜头和配乐", w:{R:1,O:-1}},
+     {t:"直接快进", w:{R:2,P:1}}]},
+ {dim:"P", q:"旅行到一座陌生城市，第一天——",
+  o:[{t:"随便走，走到哪算哪", w:{P:2,O:1}},
+     {t:"先把攻略上的点排个顺序", w:{P:-2,R:2}},
+     {t:"找家咖啡馆坐着看人", w:{P:-1,O:-1}},
+     {t:"问民宿老板推荐哪儿", w:{P:1,B:1}}]},
+ {dim:"B", q:"有人问你「你最近怎么了」——",
+  o:[{t:"全部说出来", w:{B:2,R:-1}},
+     {t:"说一半", w:{B:1,R:1}},
+     {t:"说「没事」", w:{B:-1,R:1}},
+     {t:"反问他为什么这么问", w:{B:-2,P:1}}]},
+ {dim:"O", q:"三小时的聚会散场，你的感觉是——",
+  o:[{t:"还想再续一场", w:{O:2,B:1}},
+     {t:"电量刚好用完，很满足", w:{O:1,R:1}},
+     {t:"有点累，想安静一会儿", w:{O:-1,B:-1}},
+     {t:"早在想怎么提前走", w:{O:-2,P:1}}]},
+ {dim:"P", q:"外卖点什么，你的习惯是——",
+  o:[{t:"看第一家就点", w:{P:2,R:-1}},
+     {t:"刷五分钟再定", w:{P:1,R:1}},
+     {t:"永远点那一家", w:{P:-1,B:1}},
+     {t:"让朋友点，我不挑", w:{P:-2,B:1}}]},
+ {dim:"R", q:"如果只能选一种住法——",
+  o:[{t:"楼下就是夜市", w:{R:-2,O:2}},
+     {t:"安静老小区，邻居都认识", w:{R:-1,B:2}},
+     {t:"有电梯有门禁的新楼", w:{R:1,B:-1}},
+     {t:"山里，开车半小时能到超市", w:{R:2,O:-1}}]},
+ {dim:"B", q:"有人当面认真夸你——",
+  o:[{t:"立马回夸，顺便聊起来", w:{B:2,O:1}},
+     {t:"「谢谢」，笑一下", w:{B:1,O:-1}},
+     {t:"有点不知道说什么，低头", w:{B:-1,O:-2}},
+     {t:"说「还行吧」，把话岔开", w:{B:-2,P:1}}]},
+ {dim:"O", q:"手机里最多的照片是——",
+  o:[{t:"和朋友", w:{O:2,B:1}},
+     {t:"猫狗和风景", w:{O:-1,R:-1}},
+     {t:"截图、文档、待办", w:{O:-2,R:1}},
+     {t:"吃的", w:{O:1,P:1}}]},
+ {dim:"R", q:"两份工作摆在你面前，一份钱多一份氛围好——",
+  o:[{t:"选氛围好的，人待着舒服", w:{R:-2,B:2}},
+     {t:"钱少点也行，别憋屈", w:{R:-1,O:1}},
+     {t:"先看钱和成长", w:{R:1,P:1}},
+     {t:"列个表比一比", w:{R:2,P:-1}}]},
+ {dim:"P", q:"排队排了四十分钟，队伍不动——",
+  o:[{t:"去前面问怎么回事", w:{P:2,O:1}},
+     {t:"算了下时间，换一家", w:{P:1,R:2}},
+     {t:"继续等，都排这么久了", w:{P:-2,B:1}},
+     {t:"掏手机刷起来", w:{P:-1,O:-1}}]},
+ {dim:"B", q:"一个人吃饭，你会——",
+  o:[{t:"边吃边找人聊天", w:{B:2,O:1}},
+     {t:"找个人一起吃", w:{B:1,O:1}},
+     {t:"自己吃，挺好", w:{B:-1,R:1}},
+     {t:"打包回家", w:{B:-2,P:-1}}]},
+ {dim:"O", q:"连着加了三天班，终于有一天假——",
+  o:[{t:"约人吃饭，越热闹越好", w:{O:2,P:1}},
+     {t:"找个朋友喝杯东西，聊两句", w:{O:1,B:1}},
+     {t:"在家补觉，谁也不见", w:{O:-1,R:1}},
+     {t:"关机，一个人去远一点的地方", w:{O:-2,P:-1}}]},
+ {dim:"R", q:"做一个重要决定时你更信——",
+  o:[{t:"第一感觉", w:{R:-2,P:1}},
+     {t:"列个表", w:{R:2,P:-1}},
+     {t:"问三个朋友", w:{R:-1,B:2}},
+     {t:"睡一觉再说", w:{R:1,P:-2}}]},
+ {dim:"P", q:"想买的东西突然打折，还剩两小时——",
+  o:[{t:"直接下单", w:{P:2,R:-1}},
+     {t:"先看看别家有没有更便宜", w:{P:1,R:2}},
+     {t:"放购物车，看明天还在不在", w:{P:-1,B:1}},
+     {t:"算了，最近不缺", w:{P:-2,R:1}}]},
+ {dim:"B", q:"和最好的朋友多久联系一次——",
+  o:[{t:"每天都发", w:{B:2,O:1}},
+     {t:"一周一次，固定", w:{B:1,R:1}},
+     {t:"有事才找", w:{B:-1,R:1}},
+     {t:"想起来就找，可能一个月", w:{B:-2,O:-1}}]},
+ {dim:"O", q:"团建通知发下来，要求全员参加——",
+  o:[{t:"挺期待，正好认识人", w:{O:2,B:1}},
+     {t:"去，但打算早走", w:{O:1,P:1}},
+     {t:"心里叹气，还是去了", w:{O:-1,R:1}},
+     {t:"已经在想怎么请假", w:{O:-2,P:-1}}]},
+ {dim:"R", q:"朋友跟你借钱，数目不小——",
+  o:[{t:"先看关系，能帮就帮", w:{R:-2,B:2}},
+     {t:"先问清楚拿去干什么", w:{R:-1,B:1}},
+     {t:"问他什么时候还", w:{R:1,B:-1}},
+     {t:"直接说手头紧", w:{R:2,O:-1}}]},
+ {dim:"P", q:"凌晨一点，你还在——",
+  o:[{t:"和人在聊", w:{P:1,O:2}},
+     {t:"刷视频", w:{P:-1,O:-1}},
+     {t:"干活，越晚越清醒", w:{P:2,R:1}},
+     {t:"早睡了", w:{P:-2,B:-1}}]},
+ {dim:"B", q:"有人送你一件很用心但不贵的礼物——",
+  o:[{t:"特别感动，会一直提", w:{B:2,O:1}},
+     {t:"说谢谢，收好", w:{B:1,R:1}},
+     {t:"有点不好意思", w:{B:-1,R:1}},
+     {t:"想着怎么还回去", w:{B:-2,R:2}}]},
+ {dim:"O", q:"收到一条 60 秒的语音，你会——",
+  o:[{t:"直接听，听完也回语音", w:{O:2,P:1}},
+     {t:"听完，打字回", w:{O:1,R:1}},
+     {t:"转成文字看", w:{O:-1,R:1}},
+     {t:"先放那儿，晚点再说", w:{O:-2,P:-1}}]},
+ {dim:"R", q:"跟人吵完架，你的善后方式是——",
+  o:[{t:"先低头，怕关系坏掉", w:{R:-2,B:2}},
+     {t:"过两天主动搭话", w:{R:-1,B:1}},
+     {t:"把事说清楚，谁对谁错", w:{R:1,P:1}},
+     {t:"不解释，行就处，不行就算", w:{R:2,O:-1}}]},
+ {dim:"P", q:"朋友临时说「半小时后到你家楼下」——",
+  o:[{t:"说好，我马上收拾", w:{P:2,B:1}},
+     {t:"先问清来干嘛", w:{P:1,R:1}},
+     {t:"有点慌，但还是答应了", w:{P:-1,B:1}},
+     {t:"说今天不方便", w:{P:-2,R:1}}]},
+ {dim:"B", q:"如果有一种动物最像你，你希望是——",
+  o:[{t:"一只谁都能摸的", w:{B:2,O:1}},
+     {t:"一只愿意被一个人摸的", w:{B:1,R:-1}},
+     {t:"一只只在夜里出门的", w:{B:-1,O:-1}},
+     {t:"一只没人见过的", w:{B:-2,P:1}}]},
+ {dim:"O", q:"走进一个全是不认识的人的场合——",
+  o:[{t:"找个人就开始聊", w:{O:2,P:1}},
+     {t:"先站边上，等有人搭话", w:{O:1,B:1}},
+     {t:"挪到认识的人旁边", w:{O:-1,B:1}},
+     {t:"找个角落，等结束", w:{O:-2,R:1}}]},
+ {dim:"P", q:"一个机会摆在面前，但要三天内给答复——",
+  o:[{t:"今天就回「我去」", w:{P:2,O:1}},
+     {t:"问清条件再定", w:{P:1,R:2}},
+     {t:"拖到第三天再说", w:{P:-1,R:1}},
+     {t:"大概率拒绝，太急了", w:{P:-2,B:-1}}]},
+ {dim:"R", q:"组队做项目，你最自然的位置是——",
+  o:[{t:"拉群、分工、催进度", w:{R:1,O:2}},
+     {t:"想方案，懒得管人", w:{R:2,B:-1}},
+     {t:"谁卡了去帮谁", w:{R:-1,B:2}},
+     {t:"做自己那块，别来找我", w:{R:-2,O:-1}}]},
+ {dim:"B", q:"你最理想的关系状态是——",
+  o:[{t:"天天见面也不腻", w:{B:2,O:1}},
+     {t:"每天都要说上话", w:{B:1,O:1}},
+     {t:"各忙各的，周末一起", w:{B:-1,R:1}},
+     {t:"一年见几次，但都在", w:{B:-2,P:1}}]}
+];
+
+/* 每个维度的真实分布：按「每题四个选项等概率」算出总分的均值与标准差。
+   归一化用这个，不用理论极值——极值会被副维撑得很大，把所有分数压到中间，
+   结果就是所有人都像中间那只。 */
+var STATS = (function(){
+  var s = {};
+  DIMS.forEach(function(d){ s[d] = {mean:0, var:0}; });
+  QUESTIONS.forEach(function(q){
+    DIMS.forEach(function(d){
+      var vals = q.o.map(function(op){ return op.w[d] || 0; });
+      var m = vals.reduce(function(a, b){ return a + b; }, 0) / vals.length;
+      var v = vals.reduce(function(a, b){ return a + (b - m) * (b - m); }, 0) / vals.length;
+      s[d].mean += m;
+      s[d].var += v;
+    });
+  });
+  DIMS.forEach(function(d){ s[d].sd = Math.sqrt(s[d].var) || 1; });
+  return s;
+})();
+var SPREAD = 1.9; /* 分数铺开的力度：越大越极端 */
+
+function computeResult(ans){
+  var sum = {}, sc = {};
+  DIMS.forEach(function(d){ sum[d] = 0; });
+  for (var i = 0; i < QUESTIONS.length; i++){
+    var a = ans[i];
+    if (a === null || a === undefined) continue;
+    var w = QUESTIONS[i].o[a].w || {};
+    for (var k in w){ if (sum[k] !== undefined) sum[k] += w[k]; }
+  }
+  DIMS.forEach(function(d){
+    var v = 5 + (sum[d] - STATS[d].mean) / STATS[d].sd * SPREAD;
+    sc[d] = Math.max(0, Math.min(10, Math.round(v * 10) / 10));
+  });
+  var ranked = FIGURES.map(function(f){
+    var s = 0;
+    DIMS.forEach(function(d){ var t = sc[d] - f.vec[d]; s += t * t; });
+    return {f: f, d: Math.sqrt(s)};
+  }).sort(function(a, b){ return a.d - b.d; });
+  var main = ranked[0], second = ranked[1];
+  var sim = Math.max(60, Math.min(98, Math.round(100 - main.d * 4.2)));
+  var dual = second.d < main.d * 1.08 ? second.f : null;
+  var topDim = DIMS.slice().sort(function(a, b){ return sc[b] - sc[a]; })[0];
+  return {
+    scores: sc, main: main.f, second: dual, sim: sim, topDim: topDim,
+    topHigh: sc[topDim] >= 5, dist: main.d
+  };
+}
+/*DATA-END*/
+</script>
+
+<script>
+(function(){
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var idx = 0;
+  var busy = false;
+
+  var home = document.getElementById("home");
+  var quiz = document.getElementById("quiz");
+  var resScreen = document.getElementById("result");
+  var countEl = document.getElementById("count");
+  var barFill = document.getElementById("barFill");
+  var qText = document.getElementById("qText");
+  var optsBox = document.getElementById("opts");
+  var backBtn = document.getElementById("backBtn");
+  var qwrap = document.getElementById("qwrap");
+
+  function show(sec){
+    [home, quiz, resScreen].forEach(function(s){ s.classList.remove("active"); });
+    sec.classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+  function renderQ(){
+    if (idx >= QUESTIONS.length) idx = QUESTIONS.length - 1;
+    if (idx < 0) idx = 0;
+    var q = QUESTIONS[idx];
+    countEl.textContent = pad(idx + 1) + " / " + QUESTIONS.length;
+    barFill.style.width = (idx / QUESTIONS.length * 100).toFixed(2) + "%";
+    qText.textContent = q.q;
+    optsBox.innerHTML = "";
+    q.o.forEach(function(op, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[idx] === i ? " sel" : "");
+      b.textContent = op.t;
+      b.style.animationDelay = (i * 45) + "ms";
+      b.addEventListener("click", function(){ pick(i); });
+      optsBox.appendChild(b);
+    });
+    backBtn.disabled = idx === 0;
+  }
+
+  function pick(i){
+    if (busy) return; /* 连点两下不会跳过一题 */
+    answers[idx] = i;
+    if (idx < QUESTIONS.length - 1){
+      busy = true;
+      qwrap.classList.add("out");
+      setTimeout(function(){
+        idx++;
+        renderQ();
+        qwrap.classList.remove("out");
+        busy = false;
+      }, 200);
+    } else {
+      finish();
+    }
+  }
+
+  function finish(){
+    barFill.style.width = "100%";
+    var r = computeResult(answers);
+    renderResult(r);
+    show(resScreen);
+  }
+
+  function renderResult(r){
+    var f = r.main;
+    var html = "";
+    html += '<div class="badge">' + f.emoji + '</div>';
+    html += '<p class="animal">' + f.name + '</p>';
+    html += '<p class="tag">' + f.tag + '</p>';
+    html += '<p class="simline">相似度 ' + r.sim + '%　·　约占全部结果的 ' + f.pct + '</p>';
+    html += '<div class="quote">' + f.copy + '</div>';
+
+    if (r.second){
+      html += '<div class="dual">你身上还有三成 <b>' + r.second.name + '</b> 的影子——' +
+              r.second.tag + '。<br>' + r.second.copy + '</div>';
+    }
+
+    html += '<div class="sec"><h3>它是什么样的</h3>';
+    f.lines.forEach(function(l){ html += '<p>' + l + '</p>'; });
+    html += '</div>';
+
+    html += '<div class="sec"><h3>在关系里</h3><p>' + f.love + '</p></div>';
+
+    var info = DIM_INFO[r.topDim];
+    html += '<div class="sec"><h3>为什么是你</h3><p>' +
+            (r.topHigh ? info.hi : info.lo) + '</p></div>';
+
+    html += '<div class="sec"><h3>隐藏优势</h3><p>' + f.edge + '</p></div>';
+    html += '<div class="sec"><h3>趣味彩蛋</h3><p>' + f.egg + '</p></div>';
+
+    html += '<div class="sec"><h3>和谁最合得来</h3>' +
+            '<p>最合得来的是<b>' + f.fit.best + '</b>——' + f.fit.why + '。</p>' +
+            '<p>最容易互相误会的是<b>' + f.fit.worse + '</b>——' + f.fit.worseWhy + '。</p></div>';
+
+    html += '<div class="sec"><h3>这四项分别在说什么</h3>' +
+            '<p>每根条子从左到右，这一项在你身上就越明显。没有哪头是好的。</p></div>';
+    html += '<div class="dims">';
+    DIMS.forEach(function(d){
+      var w = Math.round(r.scores[d] * 10);
+      html += '<div class="dimrow"><span>' + DIM_INFO[d].label +
+              '<small>' + DIM_INFO[d].axis + '</small></span>' +
+              '<div class="track"><i data-w="' + w + '"></i></div>' +
+              '<em>' + r.scores[d].toFixed(1) + '</em></div>';
+    });
+    html += '</div>';
+
+    html += '<hr>';
+    html += '<button class="btn" id="againBtn">再测一次</button>';
+    html += '<p class="note">本测试仅供娱乐，不构成任何心理评估或专业建议。截图这一页就能分享。</p>';
+    resScreen.innerHTML = html;
+
+    setTimeout(function(){
+      var bars = resScreen.querySelectorAll(".track i");
+      for (var i = 0; i < bars.length; i++){
+        bars[i].style.width = bars[i].getAttribute("data-w") + "%";
+      }
+    }, 80);
+
+    document.getElementById("againBtn").addEventListener("click", restart);
+  }
+
+  function restart(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    idx = 0;
+    busy = false;
+    renderQ();
+    show(quiz);
+  }
+
+  document.getElementById("startBtn").addEventListener("click", function(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    idx = 0;
+    busy = false;
+    renderQ();
+    show(quiz);
+  });
+
+  backBtn.addEventListener("click", function(){
+    if (busy) return;
+    if (idx > 0){
+      idx--;
+      renderQ();
+    }
+  });
+
+  renderQ();
+})();
+</script>
+</body>
+</html>
